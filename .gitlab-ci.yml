@@ -14,7 +14,7 @@ before_script:
       rm Gemfile.lock &&
       gem update --system 3.2.3;
     fi
-  - gem install bundler -v 2.3.7
+  - gem install bundler -v 2.3.17
   - bundle install || (apk add gcc g++ make && bundle install)
 cache:
   key: global-dependency-cache
@@ -23,6 +23,12 @@ cache:
 
 stages:
   - test
+
+test ruby-3.2-rc:
+  image: ruby:3.2-rc-alpine
+  stage: test
+  script:
+    - bundle exec rake
 
 test ruby-3.1:
   image: ruby:3.1-alpine
