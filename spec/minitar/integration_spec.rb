@@ -26,6 +26,7 @@
 
 
 require 'xz'
+require 'English'
 require 'minitar'
 require 'pathname'
 
@@ -45,7 +46,8 @@ RSpec.describe 'this gem' do
 
     Dir.mktmpdir('testtarball') do |dir|
       Dir.chdir(dir) do
-        system("tar -xJf '#{filename}'", exception: true)
+        system("tar -xJf '#{filename}'")
+        expect($CHILD_STATUS).to be_success # TODO: in ruby 2.7+, the line above can have `exception: true`
         expect(Pathname('test-data/lorem_ipsum.txt')).to exist
         expect(File.read('test-data/lorem_ipsum.txt')).to eq(content)
       end
@@ -57,7 +59,8 @@ RSpec.describe 'this gem' do
     content  = File.read(TestData::PLAINTEXT_FILENAME)
 
     Dir.chdir(TestData::PARENT_DIRNAME) do # proper file path parts
-      system("tar -cJf '#{filename}' test-data/lorem_ipsum.txt", exception: true)
+      system("tar -cJf '#{filename}' test-data/lorem_ipsum.txt")
+      expect($CHILD_STATUS).to be_success # TODO: in ruby 2.7+, the line above can have `exception: true`
     end
 
     Dir.mktmpdir('testtarball') do |dir|

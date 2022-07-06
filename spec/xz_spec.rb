@@ -26,6 +26,7 @@
 
 
 require 'xz'
+require 'English'
 require 'tempfile'
 
 RSpec.describe XZ do
@@ -79,6 +80,7 @@ RSpec.describe XZ do
         io.close_write
         expect(io.read).to eq(str)
       end
+      expect($CHILD_STATUS).to be_success # TODO: in ruby 2.5+, we can test Process.last_status instead
     end
 
     it 'accepts compression levels 0 upto 9, with and without extreme option' do
