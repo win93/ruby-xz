@@ -1,9 +1,9 @@
 # frozen_string_literal: true
-# -*- coding: utf-8 -*-
+
 #--
 # Basic liblzma-bindings for Ruby.
 #
-# Copyright © 2011-2018 Marvin Gülker et al.
+# Copyright © 2011-2022 Marvin Gülker et al.
 #
 # See AUTHORS for the full list of contributors.
 #
@@ -25,6 +25,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 #++
+
 
 module XZ
   # The version of this library.

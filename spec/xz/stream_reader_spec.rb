@@ -65,7 +65,7 @@ RSpec.describe XZ::StreamReader do
     end
 
     it 'finishes the stream and closes the underlying file at the end of the block (in block form)' do
-      #XXX: surprising API: I would have expected the method to passthru the block value
+      # XXX: surprising API: I would have expected the method to passthru the block value
       reader = XZ::StreamReader.open(TestData::PLAINTEXT_XZ_FILENAME, &:read)
       expect(reader).to be_finished
       expect(reader.instance_variable_get(:@delegate_io)).to be_closed

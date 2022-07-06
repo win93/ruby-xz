@@ -3,11 +3,6 @@ require: rubocop-rspec
 AllCops:
   TargetRubyVersion: 2.3.0
   NewCops: enable
-  Exclude:
-    - 'node_modules/**/*'
-    - 'tmp/**/*'
-    - 'vendor/**/*'
-    - '.git/**/*'
 
 Layout/ArgumentAlignment:
   EnforcedStyle: with_fixed_indentation
@@ -39,9 +34,6 @@ Metrics/BlockLength:
   IgnoredMethods:
     - describe
 
-Naming/MethodParameterName:
-  AllowedNames: [x, y, at, by, id, in, of, on, to]
-
 RSpec/MultipleExpectations:
   Enabled: false
 RSpec/ExampleLength:
@@ -61,7 +53,11 @@ Style/NumericPredicate:
   EnforcedStyle: comparison
 Style/SymbolArray:
   EnforcedStyle: brackets
+Style/TrailingCommaInArguments:
+  EnforcedStyleForMultiline: comma
 Style/TrailingCommaInArrayLiteral:
-  Enabled: false
+  EnforcedStyleForMultiline: comma
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: comma
 Style/WordArray:
   MinSize: 4
