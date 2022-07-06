@@ -1,0 +1,63 @@
+require: rubocop-rspec
+
+AllCops:
+  TargetRubyVersion: 2.3.0
+  NewCops: enable
+
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_fixed_indentation
+Layout/EmptyLineBetweenDefs:
+  AllowAdjacentOneLineDefs: true
+Layout/EmptyLines: # Directly conflicts with YARDs only way to suppress unwanted
+  Enabled: false   # comments, such as copyright headers
+Layout/FirstArrayElementIndentation:
+  EnforcedStyle: consistent
+Layout/FirstHashElementIndentation:
+  EnforcedStyle: consistent
+Layout/LineEndStringConcatenationIndentation:
+  EnforcedStyle: indented
+Layout/SpaceInsideBlockBraces:
+  SpaceBeforeBlockParameters: false
+Layout/SpaceInsideHashLiteralBraces:
+  EnforcedStyle: no_space
+
+Lint/NumberConversion:
+  Enabled: true
+Lint/Void:
+  CheckForMethodsWithNoSideEffects: true
+Lint/AmbiguousOperatorPrecedence:
+  Enabled: false
+
+Metrics/AbcSize:
+  CountRepeatedAttributes: false
+Metrics/BlockLength:
+  IgnoredMethods:
+    - describe
+
+RSpec/MultipleExpectations:
+  Enabled: false
+RSpec/ExampleLength:
+  Max: 10
+RSpec/DescribedClass:
+  EnforcedStyle: explicit
+
+Style/AsciiComments:
+  Enabled: false
+Style/FormatStringToken:
+  Enabled: false
+Style/NegatedIf:
+  Enabled: false
+Style/NumericLiterals:
+  MinDigits: 7
+Style/NumericPredicate:
+  EnforcedStyle: comparison
+Style/SymbolArray:
+  EnforcedStyle: brackets
+Style/TrailingCommaInArguments:
+  EnforcedStyleForMultiline: comma
+Style/TrailingCommaInArrayLiteral:
+  EnforcedStyleForMultiline: comma
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: comma
+Style/WordArray:
+  MinSize: 4

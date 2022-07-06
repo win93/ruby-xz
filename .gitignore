@@ -1,4 +1,9 @@
 /*.gem
-doc
-test/test-data/lorem2.txt.xz
-pkg/
+/.bundle
+/.yardoc
+/doc
+/pkg
+/spec/.status
+/spec/coverage
+/spec/test-data/lorem2.txt.xz
+/spec/test-data/testtarball.tar.xz
