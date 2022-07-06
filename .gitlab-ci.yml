@@ -8,6 +8,12 @@ before_script:
   - rm -rf /var/cache/apk
   - ln -s "$PWD"/vendor/apk /var/cache/
   - apk add git xz
+  - if [ "$RUBY_IS_EOL" ]; then
+      echo "[!] Turning off pins in Gemfile.lock. Here be dragons!" &&
+      export BUNDLE_DEPLOYMENT=false &&
+      rm Gemfile.lock &&
+      gem update --system 3.2.3;
+    fi
   - gem install bundler -v 2.3.7
   - bundle install || (apk add gcc g++ make && bundle install)
 cache:
@@ -45,23 +51,25 @@ test ruby-2.6:
 test ruby-2.5:
   image: ruby:2.5-alpine
   stage: test
+  variables:
+    RUBY_IS_EOL: since 2021-04-05
   script:
-    - gem update --system 3.2.3
     - bundle exec rake
 
 test ruby-2.4:
   image: ruby:2.4-alpine
   stage: test
+  variables:
+    RUBY_IS_EOL: since 2020-03-31
   script:
-    - gem update --system 3.2.3
     - bundle exec rake
-
 
 test ruby-2.3:
   image: ruby:2.3-alpine
   stage: test
+  variables:
+    RUBY_IS_EOL: since 2019-03-31
   script:
-    - gem update --system 3.2.3
     - bundle exec rake
 
 check for bundle updates:

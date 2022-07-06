@@ -64,11 +64,11 @@ DEPENDENCIES
   minitar (~> 0.6)
   rake (~> 13.0)
   rspec (~> 3.11)
-  rubocop (~> 1.31)
-  rubocop-rake (~> 0.6.0)
-  rubocop-rspec (~> 2.12)
+  rubocop
+  rubocop-rake
+  rubocop-rspec
   ruby-xz!
-  simplecov (~> 0.21.2)
+  simplecov (~> 0.17)
 
 BUNDLED WITH
    2.3.7

@@ -29,7 +29,8 @@ require 'bundler/setup'
 require 'simplecov'
 
 SimpleCov.start do
-  enable_coverage :branch
+  enable_coverage :branch if respond_to?(:enable_coverage) # XXX: ruby 2.3 compatibility
+
   coverage_dir File.join(__dir__, 'coverage')
 end
 
