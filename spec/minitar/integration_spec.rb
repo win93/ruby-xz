@@ -1,8 +1,8 @@
-# -*- coding: utf-8 -*-
-#--
+# frozen_string_literal: true
+
 # Basic liblzma-bindings for Ruby.
 #
-# Copyright © 2011-2018 Marvin Gülker et al.
+# Copyright © 2011-2022 Alex Gittemeier et al.
 #
 # See AUTHORS for the full list of contributors.
 #
@@ -23,57 +23,52 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
-#++
 
-require "minitar"
-require_relative "common"
+
+require 'xz'
+require 'minitar'
+require 'pathname'
 
 # Create XZ-compressed tarballs and unpack them with the system's
 # tar(1) utility, and vice-versa. This ensures our library interacts
 # with the environment as one expects it to.
-class TarballTest < Minitest::Test
-
-  def test_pack_tarball
-    filename = TEST_DIR + "testtarball.tar.xz"
-    content  = File.read(TEST_DIR + "test-data/lorem_ipsum.txt")
+RSpec.describe 'this gem' do
+  it 'works with Minitar.pack' do
+    filename = TestData::TEST_TARBALL_FILENAME
+    content  = File.read(TestData::PLAINTEXT_FILENAME)
 
     XZ::StreamWriter.open(filename) do |txz|
-      Dir.chdir(TEST_DIR) do # proper file path parts
-        Minitar.pack("test-data/lorem_ipsum.txt", txz)
+      Dir.chdir(TestData::PARENT_DIRNAME) do # proper file path parts
+        Minitar.pack('test-data/lorem_ipsum.txt', txz)
       end
     end
 
-    Dir.mktmpdir("testtarball") do |dir|
+    Dir.mktmpdir('testtarball') do |dir|
       Dir.chdir(dir) do
-        system("tar -xJf '#{filename}'")
-        assert File.exist?("test-data/lorem_ipsum.txt"), "compressed file missing!"
-        assert_equal File.read("test-data/lorem_ipsum.txt"), content
+        system("tar -xJf '#{filename}'", exception: true)
+        expect(Pathname('test-data/lorem_ipsum.txt')).to exist
+        expect(File.read('test-data/lorem_ipsum.txt')).to eq(content)
       end
     end
-  ensure
-    File.unlink(filename) if File.exist?(filename)
   end
 
-  def test_unpack_tarball
-    filename = TEST_DIR + "testtarball.tar.xz"
-    content  = File.read(TEST_DIR + "test-data/lorem_ipsum.txt")
+  it 'works with Minitar.unpack' do
+    filename = TestData::TEST_TARBALL_FILENAME
+    content  = File.read(TestData::PLAINTEXT_FILENAME)
 
-    Dir.chdir(TEST_DIR) do # proper file path parts
-      system("tar -cJf '#{filename}' test-data/lorem_ipsum.txt")
+    Dir.chdir(TestData::PARENT_DIRNAME) do # proper file path parts
+      system("tar -cJf '#{filename}' test-data/lorem_ipsum.txt", exception: true)
     end
 
-    Dir.mktmpdir("testtarball") do |dir|
+    Dir.mktmpdir('testtarball') do |dir|
       Dir.chdir(dir) do
         XZ::StreamReader.open(filename) do |txz|
-          Minitar.unpack(txz, ".")
+          Minitar.unpack(txz, '.')
         end
 
-        assert File.exist?("test-data/lorem_ipsum.txt"), "compresed file missing!"
-        assert_equal File.read("test-data/lorem_ipsum.txt"), content
+        expect(Pathname('test-data/lorem_ipsum.txt')).to exist
+        expect(File.read('test-data/lorem_ipsum.txt')).to eq(content)
       end
     end
-  ensure
-    File.unlink(filename) if File.exist?(filename)
   end
-
 end
